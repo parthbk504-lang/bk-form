@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BK Immigration - Student Inquiry Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <form id="inquiry-form" onsubmit="return false;">
+            
+            <div class="screen active" id="screen-0">
+                <div class="header-center">
+                    <img src="logo.png">
+                    <h2>Student Inquiry & Eligibility Assessment</h2>
+                    <p>Please enter your contact details to begin.</p>
+                </div>
+                <div class="input-group">
+                    <label for="mobile">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" maxlength="10">
+                    <small class="error-msg" id="mobile-error">Please enter a valid 10-digit number.</small>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com">
+                    <small class="error-msg" id="email-error">Please enter a valid email address.</small>
+                </div>
+                <div class="button-group right">
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(0)">Continue</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-1">
+                <h2>Personal Details</h2>
+                <div class="input-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="As per passport">
+                    <small class="error-msg" id="name-error">Full name is required.</small>
+                </div>
+                <div class="input-group">
+                    <label for="fatherName">Father's Name</label>
+                    <input type="text" id="fatherName" name="fatherName">
+                </div>
+                <div class="input-group">
+                    <label for="motherName">Mother's Name</label>
+                    <input type="text" id="motherName" name="motherName">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="maritalStatus">Marital Status</label>
+                    <select id="maritalStatus" name="maritalStatus">
+                        <option value="">Select</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                    </select>
+                </div>
+                <div class="input-group hidden" id="spouse-details-group">
+                    <label for="spouseDetails">Spouse Details</label>
+                    <textarea id="spouseDetails" name="spouseDetails" rows="2" placeholder="Name, Age, Occupation"></textarea>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(1)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(1)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-2">
+                <h2>Family & Contact Details</h2>
+                <div class="input-group">
+                    <label for="address">Residential Address</label>
+                    <textarea id="address" name="address" rows="3"></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="parentContact">Parent Contact Number</label>
+                    <input type="tel" id="parentContact" name="parentContact" maxlength="10">
+                </div>
+                <div class="input-group">
+                    <label for="fatherOccupation">Father's Occupation</label>
+                    <input type="text" id="fatherOccupation" name="fatherOccupation">
+                </div>
+                <div class="input-group">
+                    <label for="familyIncome">Family Annual Income (INR)</label>
+                    <select id="familyIncome" name="familyIncome">
+                        <option value="">Select Range</option>
+                        <option value="Below 5L">Below 5 Lakhs</option>
+                        <option value="5L - 10L">5 - 10 Lakhs</option>
+                        <option value="10L - 20L">10 - 20 Lakhs</option>
+                        <option value="Above 20L">Above 20 Lakhs</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(2)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(2)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-3">
+                <h2>Academic Information: 10th (SSC)</h2>
+                <div class="input-group">
+                    <label for="sscSchool">School Name</label>
+                    <input type="text" id="sscSchool" name="sscSchool">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="sscYear">Passing Year</label>
+                        <input type="number" id="sscYear" name="sscYear" placeholder="YYYY">
+                    </div>
+                    <div class="input-group">
+                        <label for="sscPercentage">Percentage (%)</label>
+                        <input type="number" id="sscPercentage" name="sscPercentage" placeholder="e.g. 85">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="sscEnglish">English Marks</label>
+                    <input type="number" id="sscEnglish" name="sscEnglish" placeholder="Out of 100">
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(3)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(3)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-4">
+                <h2>Academic Information: 12th (HSC)</h2>
+                <div class="input-group">
+                    <label for="hscSchool">School Name</label>
+                    <input type="text" id="hscSchool" name="hscSchool">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="hscYear">Passing Year</label>
+                        <input type="number" id="hscYear" name="hscYear" placeholder="YYYY">
+                    </div>
+                    <div class="input-group">
+                        <label for="hscPercentage">Percentage (%)</label>
+                        <input type="number" id="hscPercentage" name="hscPercentage" placeholder="e.g. 85">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="hscEnglish">English Marks</label>
+                    <input type="number" id="hscEnglish" name="hscEnglish" placeholder="Out of 100">
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(4)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(4)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-5">
+                <h2>Higher Education (Optional)</h2>
+                <p class="subtitle">Fill out any that apply to you.</p>
+                
+                <div class="section-block">
+                    <h3>Diploma Details</h3>
+                    <input type="text" name="diplomaInst" placeholder="Institution Name">
+                    <div class="input-row">
+                        <input type="number" name="diplomaYear" placeholder="Year">
+                        <input type="text" name="diplomaScore" placeholder="% / CGPA">
+                        <input type="number" name="diplomaBacklogs" placeholder="Backlogs">
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h3>Bachelor's Degree</h3>
+                    <input type="text" name="bachelorInst" placeholder="Institution Name">
+                    <div class="input-row">
+                        <input type="number" name="bachelorYear" placeholder="Year">
+                        <input type="text" name="bachelorScore" placeholder="% / CGPA">
+                        <input type="number" name="bachelorBacklogs" placeholder="Backlogs">
+                    </div>
+                </div>
+
+                <div class="section-block">
+                    <h3>Master's Degree</h3>
+                    <input type="text" name="masterInst" placeholder="Institution Name">
+                    <div class="input-row">
+                        <input type="number" name="masterYear" placeholder="Year">
+                        <input type="text" name="masterScore" placeholder="% / CGPA">
+                        <input type="number" name="masterBacklogs" placeholder="Backlogs">
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(5)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(5)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-6">
+                <h2>Work Experience</h2>
+                <div class="input-group">
+                    <label>Do you have work experience?</label>
+                    <select id="hasWorkExp" name="hasWorkExp">
+                        <option value="">Select</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="hidden" id="work-details-group">
+                    <div class="input-group">
+                        <label>Company Name</label>
+                        <input type="text" name="workCompany">
+                    </div>
+                    <div class="input-group">
+                        <label>Position</label>
+                        <input type="text" name="workPosition">
+                    </div>
+                    <div class="input-group">
+                        <label>Duration (in months/years)</label>
+                        <input type="text" name="workDuration">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(6)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(6)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-7">
+                <h2>English Language Proficiency</h2>
+                <p class="subtitle">Select your test if taken.</p>
+                <div class="grid-cards single-select" id="english-test-cards">
+                    <div class="card-option" data-value="IELTS">IELTS</div>
+                    <div class="card-option" data-value="PTE">PTE</div>
+                    <div class="card-option" data-value="TOEFL">TOEFL</div>
+                    <div class="card-option" data-value="Duolingo">Duolingo</div>
+                    <div class="card-option" data-value="Other">Other</div>
+                    <div class="card-option" data-value="None">Not Taken</div>
+                </div>
+                <input type="hidden" name="englishTest" id="englishTest">
+                
+                <div class="input-group hidden" id="english-score-group" style="margin-top:20px;">
+                    <label>Overall Score</label>
+                    <input type="text" name="englishScore" placeholder="Enter your score">
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(7)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(7)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-8">
+                <h2>Study Preferences</h2>
+                <div class="input-group">
+                    <label>Preferred Destination</label>
+                    <div class="grid-cards single-select" id="pref-country-cards">
+                        <div class="card-option" data-value="UK">UK</div>
+                        <div class="card-option" data-value="Canada">Canada</div>
+                        <div class="card-option" data-value="USA">USA</div>
+                        <div class="card-option" data-value="Australia">Australia</div>
+                        <div class="card-option" data-value="New Zealand">New Zealand</div>
+                        <div class="card-option" data-value="Europe">Europe</div>
+                    </div>
+                    <input type="hidden" name="prefCountry" id="prefCountry">
+                </div>
+                <div class="input-group">
+                    <label>Preferred Course</label>
+                    <input type="text" name="prefCourse">
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Preferred Intake</label>
+                        <select name="prefIntake">
+                            <option value="">Select</option>
+                            <option value="Spring">Spring / Jan-Feb</option>
+                            <option value="Summer">Summer / May</option>
+                            <option value="Fall">Fall / Aug-Sep</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Study Level</label>
+                        <select name="prefLevel">
+                            <option value="">Select</option>
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Budget Range (Per Year)</label>
+                    <select name="budget">
+                        <option value="">Select</option>
+                        <option value="10-15L">10L - 15L INR</option>
+                        <option value="15-20L">15L - 20L INR</option>
+                        <option value="20-30L">20L - 30L INR</option>
+                        <option value="30L+">30L+ INR</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(8)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(8)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-9">
+                <h2>Passport & Visa History</h2>
+                <div class="input-group">
+                    <label>Do you have a valid Passport?</label>
+                    <select id="hasPassport" name="hasPassport">
+                        <option value="">Select</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Applied">Applied</option>
+                    </select>
+                </div>
+                <div class="input-group hidden" id="passport-group">
+                    <label>Passport Number</label>
+                    <input type="text" name="passportNumber">
+                </div>
+                <div class="input-group">
+                    <label>Have you applied for a Visa before?</label>
+                    <select id="hasVisaHistory" name="hasVisaHistory">
+                        <option value="">Select</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="hidden" id="visa-history-group">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Country</label>
+                            <input type="text" name="visaCountry">
+                        </div>
+                        <div class="input-group">
+                            <label>Result</label>
+                            <select name="visaResult">
+                                <option value="">Select</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Remarks</label>
+                        <input type="text" name="visaRemarks">
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(9)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(9)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-10">
+                <h2>Relatives Abroad</h2>
+                <p class="subtitle">Select countries where you have close relatives. (Multiple allowed)</p>
+                <div class="grid-cards multi-select" id="relatives-cards">
+                    <div class="card-option" data-value="Canada">Canada</div>
+                    <div class="card-option" data-value="USA">USA</div>
+                    <div class="card-option" data-value="UK">UK</div>
+                    <div class="card-option" data-value="Australia">Australia</div>
+                    <div class="card-option" data-value="New Zealand">New Zealand</div>
+                    <div class="card-option" data-value="Europe">Europe</div>
+                </div>
+                <input type="hidden" name="relativesAbroad" id="relativesAbroad">
+                
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(10)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(10)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-11">
+                <h2>Coaching Requirements</h2>
+                <p class="subtitle">Are you looking for test preparation? (Multiple allowed)</p>
+                <div class="grid-cards multi-select" id="coaching-cards">
+                    <div class="card-option" data-value="IELTS">IELTS</div>
+                    <div class="card-option" data-value="PTE">PTE</div>
+                    <div class="card-option" data-value="TOEFL">TOEFL</div>
+                    <div class="card-option" data-value="GRE">GRE</div>
+                    <div class="card-option" data-value="SAT">SAT</div>
+                    <div class="card-option" data-value="Spoken English">Spoken English</div>
+                </div>
+                <input type="hidden" name="coachingNeeds" id="coachingNeeds">
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(11)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(11)">Next</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-12">
+                <h2>How did you hear about us?</h2>
+                <div class="input-group">
+                    <label>Select source</label>
+                    <select name="leadSource">
+                        <option value="">Select</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Relative">Relative</option>
+                        <option value="Google Search">Google Search</option>
+                        <option value="Social Media">Social Media</option>
+                        <option value="Website">Website</option>
+                        <option value="Newspaper">Newspaper</option>
+                        <option value="TV / Radio">TV / Radio</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="prevScreen(12)">Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextScreen(12)">Submit</button>
+                </div>
+            </div>
+
+            <div class="screen" id="screen-13">
+                <div class="header-center">
+                    <h2>OTP Verification</h2>
+                    <p>Enter the 6-digit code sent to your mobile.</p>
+                </div>
+                <div class="otp-container">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]*" inputmode="numeric">
+                </div>
+                <small class="error-msg text-center" id="otp-error" style="display:block; margin-top:10px;">Incorrect OTP. Demo OTP is 123456</small>
+                
+                <div class="button-group center" style="margin-top: 30px;">
+                    <button type="button" class="btn btn-primary" style="width:100%" onclick="verifyOTP()">Verify OTP</button>
+                </div>
+                <p class="resend-text">Didn't receive code? <a href="#" onclick="alert('OTP Resent! (Demo)')">Resend OTP</a></p>
+            </div>
+
+            <div class="screen" id="screen-14">
+                <div class="success-container">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h2>Thank You</h2>
+                    <p>Your inquiry has been submitted successfully.<br>Our team will contact you shortly.</p>
+                    <button type="button" class="btn btn-primary" onclick="finishProcess()" style="margin-top: 30px;">Finish</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
